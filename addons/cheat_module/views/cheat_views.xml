@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_basic_cheat_list" model="ir.ui.view">
+        <field name="name">basic.cheat.list</field>
+        <field name="model">basic.cheat</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="char_field"/>
+                <field name="text_field"/>
+                <field name="boolean_field"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_basic_cheat_form" model="ir.ui.view">
+        <field name="name">basic.cheat.form</field>
+        <field name="model">basic.cheat</field>
+        <field name="arch" type="xml">
+            <form string="Basic Cheat">
+                <sheet>
+                    <group>
+                        <field name="char_field"/>
+                        <field name="text_field"/>
+                        <field name="boolean_field"/>
+                        <field name="selection_field"/>
+                        <field name="computed_field"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_basic_cheat" model="ir.actions.act_window">
+        <field name="name">Cheat</field>
+        <field name="res_model">basic.cheat</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem
+        id="menu_cheat_root"
+        name="Cheat"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_cheat_records"
+        name="Records"
+        parent="menu_cheat_root"
+        action="action_basic_cheat"
+        sequence="1"/>
+
+</odoo>
