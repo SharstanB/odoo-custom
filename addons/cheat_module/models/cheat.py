@@ -4,14 +4,16 @@ import random
 from odoo import _, models, fields, api
 
 class BasicCheat(models.Model):
-    _name = 'basic.cheat'
-    char_field = fields.Char(string='Char Field', required=True)
+    _name = 'cheat.basic'
+    _description = 'Basic Cheat'
 
-    text_field = fields.Text(string='Text Field', required=True)
+    char_field = fields.Char(string='Description', required=True)
 
-    boolean_field = fields.Boolean(string='Boolean Field')
+    text_field = fields.Text(string='Complaint', required=True)
 
-    selection_field = fields.Selection(string='Selection Field', selection=[('value1', 
+    boolean_field = fields.Boolean(string='Is is Urgent?')
+
+    selection_field = fields.Selection(string='Complaint Type', selection=[('value1', 
                                                                              'Item 1'), ('value2', 'Item 2')])
 
     computed_field = fields.Boolean(string='Computed Field', compute='_compute_computed_field', store=True)
@@ -27,3 +29,17 @@ class BasicCheat(models.Model):
         for record in self:
             record.char_field = _('Random Value: %s') % self.random_string()
         return True
+
+    def action_show_sticky_notification(self):
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'type': 'danger', # valid values 'info', 'warning', 'danger'
+                'title': _('This is a sticky notification'),
+                'sticky': True,
+                'message': _('This is the message'),
+                'next': {'type': 'ir.actions.act_window_close'},
+            },
+        }
+    
