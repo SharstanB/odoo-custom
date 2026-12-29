@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_work_location_form_geo" model="ir.ui.view">
+        <field name="name">hr.work.location.form.geo</field>
+        <field name="model">hr.work.location</field>
+        <field name="inherit_id" ref="hr.hr_work_location_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='address_id']" position="after">
+                <separator string="Geofence"/>
+                <field name="geo_mode" widget="radio"/>
+                <field name="lat"/>
+                <field name="lon"/>
+                <field name="geo_radius" invisible="geo_mode != 'radius'"/>
+                <field name="geo_polygon"
+                       invisible="geo_mode != 'polygon'"
+                       placeholder='{"type": "Polygon", "coordinates": [[[lng, lat], ...]]}'/>
+                <field name="geo_tolerance"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
